@@ -3,6 +3,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import API_URL from "../lib/api";
 
 type MenuItem = {
   id: number;
@@ -30,7 +31,7 @@ export default function Dashboard() {
         }
 
         const response = await fetch(
-          "http://127.0.0.1:8000/menu-items",
+          `${API_URL}/menu-items`,
           {
             method: "GET",
             headers: {

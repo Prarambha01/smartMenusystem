@@ -1,10 +1,10 @@
 
 "use client";
 
+import API_URL from "@/app/lib/api";
 import { useEffect, useState } from "react";
 
-const API_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+
 
 type Category = {
   id: number;

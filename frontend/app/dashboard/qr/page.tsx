@@ -3,9 +3,9 @@
 
 import { useEffect, useState } from "react";
 import { QRCodeCanvas } from "qrcode.react";
+import API_URL from "@/app/lib/api";
 
-const API_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://127.0.0.1:8000";
+
 
 export default function QRPage() {
   const [menuUrl, setMenuUrl] = useState("");

@@ -1,9 +1,9 @@
 
 "use client";
 
+import API_URL from "@/app/lib/api";
 import { useEffect, useState } from "react";
 
-const API_URL = "http://localhost:8000";
 
 type Category = {
   id: number;

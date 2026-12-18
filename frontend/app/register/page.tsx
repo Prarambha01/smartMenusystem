@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import API_URL from "../lib/api";
 
 export default function Register() {
   const [username, setUsername] = useState("");
@@ -26,7 +27,7 @@ export default function Register() {
     try {
       setLoading(true);
 
-      const response = await fetch("http://127.0.0.1:8000/register", {
+      const response = await fetch(`${API_URL}/register`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
