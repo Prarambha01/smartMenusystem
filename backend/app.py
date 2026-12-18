@@ -64,12 +64,13 @@ security = HTTPBearer()
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["https://smart-menu-system-eight.vercel.app/"],
+    allow_origins=[
+        "https://smart-menu-system-eight.vercel.app"
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
-
 
 # =====================================
 # AUTHENTICATION
