@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -6,8 +5,6 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import API_URL from "../lib/api";
-
-
 
 const navigation = [
   { name: "Dashboard", href: "/dashboard", icon: "⌂" },
@@ -29,7 +26,6 @@ export default function DashboardLayout({
     "checking" | "authorized" | "error"
   >("checking");
 
-  // Verify login using the existing FastAPI endpoint
   useEffect(() => {
     const verifyLogin = async () => {
       const token = localStorage.getItem("access_token");
@@ -63,13 +59,11 @@ export default function DashboardLayout({
     verifyLogin();
   }, [router]);
 
-  // Logout
   const handleLogout = () => {
     localStorage.removeItem("access_token");
     router.replace("/login");
   };
 
-  // Don't show dashboard before authentication is verified
   if (authStatus === "checking") {
     return (
       <div className="flex min-h-screen items-center justify-center bg-gray-50">
@@ -98,11 +92,7 @@ export default function DashboardLayout({
 
   return (
     <div className="min-h-screen bg-gray-50">
-
-      {/* Sidebar */}
       <aside className="fixed left-0 top-0 z-40 hidden h-screen w-64 border-r border-gray-200 bg-white p-6 shadow-sm md:block">
-
-        {/* Logo */}
         <Link href="/dashboard">
           <h1 className="text-2xl font-bold tracking-tight text-orange-600">
             SmartMenu<span className="text-gray-900">.</span>
@@ -113,7 +103,6 @@ export default function DashboardLayout({
           RESTAURANT DASHBOARD
         </p>
 
-        {/* Navigation */}
         <nav className="mt-10 space-y-2">
           {navigation.map((item) => {
             const isActive =
@@ -138,9 +127,7 @@ export default function DashboardLayout({
           })}
         </nav>
 
-        {/* Bottom Section */}
         <div className="absolute bottom-6 left-6 right-6">
-
           <div className="mb-5 border-t border-gray-200 pt-5">
             <p className="text-sm font-semibold text-gray-800">
               Restaurant Admin
@@ -150,22 +137,18 @@ export default function DashboardLayout({
             </p>
           </div>
 
-          {/* Logout */}
           <button
             onClick={handleLogout}
             className="w-full rounded-xl border border-gray-200 px-4 py-3 text-left text-sm font-semibold text-gray-700 transition hover:bg-red-50 hover:text-red-600"
           >
             ↪ Logout
           </button>
-
         </div>
       </aside>
 
-      {/* Main Content */}
       <main className="min-h-screen p-5 md:ml-64 md:p-10">
         {children}
       </main>
-
     </div>
   );
 }

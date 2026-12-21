@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -18,7 +17,6 @@ export default function Dashboard() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  // Fetch menu items from FastAPI
   useEffect(() => {
     const fetchMenuItems = async () => {
       try {
@@ -83,10 +81,7 @@ export default function Dashboard() {
 
   return (
     <div className="min-h-screen bg-gray-50 text-gray-900">
-
-    <main className="p-5 md:p-10">
-
-        {/* Header */}
+      <main className="p-5 md:p-10">
         <header className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 className="text-2xl font-bold">Dashboard</h2>
@@ -103,9 +98,7 @@ export default function Dashboard() {
           </Link>
         </header>
 
-        {/* Statistics */}
         <section className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-3">
-
           <div className="rounded-2xl border border-gray-200 bg-white p-6">
             <p className="text-sm text-gray-500">
               Total Menu Items
@@ -141,12 +134,9 @@ export default function Dashboard() {
               Currently unavailable
             </p>
           </div>
-
         </section>
 
-        {/* Menu Table */}
         <section className="mt-10 overflow-hidden rounded-2xl border border-gray-200 bg-white">
-
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 p-6">
             <div>
               <h3 className="text-lg font-bold">
@@ -180,7 +170,6 @@ export default function Dashboard() {
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
-
                 <thead className="bg-gray-50 text-gray-500">
                   <tr>
                     <th className="px-6 py-4 font-medium">
@@ -204,7 +193,6 @@ export default function Dashboard() {
                 <tbody className="divide-y divide-gray-100">
                   {menuItems.slice(0, 5).map((item) => (
                     <tr key={item.id} className="hover:bg-gray-50">
-
                       <td className="px-6 py-5 font-semibold">
                         {item.name}
                       </td>
@@ -239,17 +227,14 @@ export default function Dashboard() {
                           Manage
                         </Link>
                       </td>
-
                     </tr>
                   ))}
                 </tbody>
-
               </table>
             </div>
           )}
         </section>
 
-        {/* QR Code Section */}
         <section className="mt-8 flex flex-col items-start justify-between gap-5 rounded-2xl bg-orange-600 p-7 text-white sm:flex-row sm:items-center">
           <div>
             <h3 className="text-xl font-bold">
@@ -267,7 +252,6 @@ export default function Dashboard() {
             Manage QR Code →
           </Link>
         </section>
-
       </main>
     </div>
   );

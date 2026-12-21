@@ -1,9 +1,7 @@
-
 "use client";
 
 import API_URL from "@/app/lib/api";
 import { useEffect, useState } from "react";
-
 
 type Category = {
   id: number;
@@ -22,12 +20,10 @@ export default function CategoriesPage() {
   const [search, setSearch] = useState("");
   const [saving, setSaving] = useState(false);
 
-  // Get authentication token
   const getToken = () => {
     return localStorage.getItem("access_token");
   };
 
-  // Fetch categories
   const fetchCategories = async () => {
     try {
       setLoading(true);
@@ -65,7 +61,6 @@ export default function CategoriesPage() {
     fetchCategories();
   }, []);
 
-  // Reset form
   const resetForm = () => {
     setCategoryName("");
     setEditId(null);
@@ -73,7 +68,6 @@ export default function CategoriesPage() {
     setError("");
   };
 
-  // Add or update category
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
@@ -141,7 +135,6 @@ export default function CategoriesPage() {
     }
   };
 
-  // Edit category
   const handleEdit = (category: Category) => {
     setEditId(category.id);
     setCategoryName(category.name);
@@ -150,7 +143,6 @@ export default function CategoriesPage() {
     setSuccess("");
   };
 
-  // Delete category
   const handleDelete = async (id: number) => {
     const confirmed = window.confirm(
       "Are you sure you want to delete this category?"
@@ -195,15 +187,12 @@ export default function CategoriesPage() {
     }
   };
 
-  // Search
   const filteredCategories = categories.filter((category) =>
     category.name.toLowerCase().includes(search.toLowerCase())
   );
 
   return (
     <div className="min-h-screen bg-gray-50 p-5 text-gray-900 md:p-10">
-
-      {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold">Categories</h1>
@@ -223,7 +212,6 @@ export default function CategoriesPage() {
         </button>
       </div>
 
-      {/* Messages */}
       {error && (
         <div className="mt-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-600">
           {error}
@@ -236,7 +224,6 @@ export default function CategoriesPage() {
         </div>
       )}
 
-      {/* Statistics */}
       <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="rounded-2xl border bg-white p-5">
           <p className="text-sm text-gray-500">Total Categories</p>
@@ -253,7 +240,6 @@ export default function CategoriesPage() {
         </div>
       </div>
 
-      {/* Add / Edit Form */}
       {showForm && (
         <div className="mt-8 rounded-2xl border bg-white p-6 shadow-sm">
           <h2 className="mb-6 text-lg font-bold">
@@ -302,9 +288,7 @@ export default function CategoriesPage() {
         </div>
       )}
 
-      {/* Category List */}
       <div className="mt-8 overflow-hidden rounded-2xl border bg-white">
-
         <div className="flex flex-wrap items-center justify-between gap-4 border-b p-6">
           <div>
             <h2 className="font-bold">All Categories</h2>
@@ -321,7 +305,6 @@ export default function CategoriesPage() {
           </button>
         </div>
 
-        {/* Search */}
         <div className="border-b p-5">
           <input
             type="text"
@@ -332,10 +315,8 @@ export default function CategoriesPage() {
           />
         </div>
 
-        {/* Table */}
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
-
             <thead className="bg-gray-50 text-gray-500">
               <tr>
                 <th className="px-6 py-4">ID</th>
@@ -400,7 +381,6 @@ export default function CategoriesPage() {
                 ))
               )}
             </tbody>
-
           </table>
         </div>
       </div>

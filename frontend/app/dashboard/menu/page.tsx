@@ -1,10 +1,7 @@
-
 "use client";
 
 import API_URL from "@/app/lib/api";
 import { useEffect, useState } from "react";
-
-
 
 type Category = {
   id: number;
@@ -41,7 +38,6 @@ export default function MenuPage() {
     price: "",
   });
 
-  // API request
   const apiRequest = async (
     endpoint: string,
     method = "GET",
@@ -89,7 +85,6 @@ export default function MenuPage() {
     }
   };
 
-  // Fetch menu data
   const fetchData = async () => {
     try {
       setError("");
@@ -130,7 +125,6 @@ export default function MenuPage() {
     fetchData();
   }, []);
 
-  // Reset form
   const resetForm = () => {
     setForm({
       name: "",
@@ -145,7 +139,6 @@ export default function MenuPage() {
     setShowForm(false);
   };
 
-  // Add or update item
   const handleSubmit = async (
     e: React.FormEvent<HTMLFormElement>
   ) => {
@@ -196,7 +189,6 @@ export default function MenuPage() {
     }
   };
 
-  // Edit item
   const handleEdit = (item: MenuItem) => {
     setEditId(item.id);
 
@@ -211,7 +203,6 @@ export default function MenuPage() {
     setShowForm(true);
   };
 
-  // Delete item
   const handleDelete = async (id: number) => {
     if (!window.confirm("Are you sure you want to delete this item?")) {
       return;
@@ -229,7 +220,6 @@ export default function MenuPage() {
     }
   };
 
-  // Toggle availability
   const toggleAvailability = async (item: MenuItem) => {
     if (togglingId !== null) return;
 
@@ -269,20 +259,16 @@ export default function MenuPage() {
     }
   };
 
-  // Search
   const filteredItems = items.filter((item) =>
     item.name.toLowerCase().includes(search.toLowerCase())
   );
 
-  // Category name
   const getCategoryName = (categoryId: number) =>
     categories.find((category) => category.id === categoryId)?.name ||
     "Uncategorized";
 
   return (
     <div className="min-h-screen bg-gray-50 p-5 text-gray-900 md:p-10">
-
-      {/* Header */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold">Menu Items</h1>
@@ -302,7 +288,6 @@ export default function MenuPage() {
         </button>
       </div>
 
-      {/* Error */}
       {error && (
         <div className="mt-5 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-600">
           {error}
@@ -315,7 +300,6 @@ export default function MenuPage() {
         </div>
       )}
 
-      {/* Statistics */}
       <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div className="rounded-2xl border bg-white p-5">
           <p className="text-sm text-gray-500">Total Items</p>
@@ -343,7 +327,6 @@ export default function MenuPage() {
         </div>
       </div>
 
-      {/* Search */}
       <div className="mt-8">
         <input
           type="text"
@@ -354,7 +337,6 @@ export default function MenuPage() {
         />
       </div>
 
-      {/* Add / Edit Form */}
       {showForm && (
         <div className="mt-8 rounded-2xl border bg-white p-6 shadow-sm">
           <h2 className="mb-6 text-lg font-bold">
@@ -461,7 +443,6 @@ export default function MenuPage() {
         </div>
       )}
 
-      {/* Menu Table */}
       <div className="mt-8 overflow-hidden rounded-2xl border bg-white">
         <div className="border-b p-6">
           <h2 className="font-bold">All Menu Items</h2>

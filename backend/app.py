@@ -1,4 +1,3 @@
-
 import os
 from dotenv import load_dotenv
 from typing import List
@@ -45,9 +44,6 @@ from auth import (
 )
 
 
-# =====================================
-# INITIALIZATION
-# =====================================
 
 load_dotenv()
 
@@ -58,9 +54,7 @@ Base.metadata.create_all(bind=engine)
 security = HTTPBearer()
 
 
-# =====================================
-# CORS
-# =====================================
+
 
 app.add_middleware(
     CORSMiddleware,
@@ -72,9 +66,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# =====================================
-# AUTHENTICATION
-# =====================================
 
 @app.post("/register")
 def register(
@@ -143,10 +134,6 @@ def login(
     }
 
 
-# =====================================
-# CURRENT USER
-# =====================================
-
 def get_current_user(
     credentials: HTTPAuthorizationCredentials = Depends(security),
     db: Session = Depends(get_db)
@@ -190,12 +177,6 @@ def profile(
     }
 
 
-# =====================================
-# CATEGORY MANAGEMENT
-# =====================================
-
-# CREATE CATEGORY
-
 @app.post(
     "/categories",
     response_model=Category_Response
@@ -237,8 +218,6 @@ def create_category(
     return new_category
 
 
-# GET ALL CATEGORIES
-
 @app.get(
     "/categories",
     response_model=List[Category_Response]
@@ -254,8 +233,6 @@ def get_categories(
 
     return categories
 
-
-# UPDATE CATEGORY
 
 @app.put(
     "/categories/{category_id}",
@@ -313,8 +290,6 @@ def update_category(
     return existing_category
 
 
-# DELETE CATEGORY
-
 @app.delete("/categories/{category_id}")
 def delete_category(
     category_id: int,
@@ -351,7 +326,7 @@ def delete_category(
         "message": "Category deleted successfully"
     }
 
-# GET ALL MENU ITEMS
+
 @app.get("/menu-items", response_model=List[MenuItem_Response])
 def get_menu_items(
     db: Session = Depends(get_db),
@@ -362,7 +337,8 @@ def get_menu_items(
         .filter(MenuItem.owner_id == current_user.id)
         .all()
     )
-# TOGGLE MENU ITEM AVAILABILITY
+
+
 @app.patch("/menu-items/{item_id}/availability")
 def update_menu_item_availability(
     item_id: int,
@@ -392,7 +368,7 @@ def update_menu_item_availability(
         "available": existing_item.available
     }
 
-# CREATE MENU ITEM
+
 @app.post("/menu-items", response_model=MenuItem_Response)
 def create_menu_item(
     item: MenuItem_Create,
@@ -423,7 +399,6 @@ def create_menu_item(
     return new_item
 
 
-# UPDATE MENU ITEM
 @app.put("/menu-items/{item_id}", response_model=MenuItem_Response)
 def update_menu_item(
     item_id: int,
@@ -459,7 +434,6 @@ def update_menu_item(
     return existing_item
 
 
-# DELETE MENU ITEM
 @app.delete("/menu-items/{item_id}")
 def delete_menu_item(
     item_id: int,
@@ -480,17 +454,11 @@ def delete_menu_item(
     return {"message": "Menu item deleted successfully"}
 
 
-
-# =====================================
-# PUBLIC CUSTOMER MENU
-# =====================================
-
 @app.get("/public/menu/{owner_id}")
 def get_public_menu(
     owner_id: int,
     db: Session = Depends(get_db)
 ):
-    # Find restaurant owner
     owner = db.query(User).filter(
         User.id == owner_id
     ).first()
@@ -501,12 +469,10 @@ def get_public_menu(
             detail="Restaurant not found"
         )
 
-    # Get restaurant categories
     categories = db.query(Category).filter(
         Category.owner_id == owner_id
     ).order_by(Category.id.asc()).all()
 
-    # Get only available menu items belonging to this owner
     menu_items = db.query(MenuItem).filter(
         MenuItem.owner_id == owner_id,
         MenuItem.available == True

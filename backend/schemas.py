@@ -4,9 +4,6 @@ from typing import Optional
 from datetime import datetime
 
 
-# =========================
-# AUTHENTICATION
-# =========================
 
 class User_Create(BaseModel):
     username: str
@@ -24,9 +21,6 @@ class Token(BaseModel):
     token_type: str
 
 
-# =========================
-# CATEGORY
-# =========================
 
 class Category_Create(BaseModel):
     name: str = Field(min_length=1, max_length=100)
@@ -45,9 +39,6 @@ class Category_Response(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
-# =========================
-# MENU ITEMS
-# =========================
 
 class MenuItem_Create(BaseModel):
     name: str

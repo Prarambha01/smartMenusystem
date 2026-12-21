@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -126,10 +125,8 @@ export default function PublicMenuPage() {
   return (
     <main className="min-h-screen bg-[#171717] text-white overflow-hidden">
 
-      {/* Decorative background */}
       <div className="fixed top-0 right-0 w-72 h-72 bg-yellow-500/10 blur-[120px] rounded-full pointer-events-none" />
 
-      {/* Header */}
       <header className="relative border-b border-white/10">
         <div className="max-w-6xl mx-auto px-6 py-12 sm:py-16">
 
@@ -164,10 +161,8 @@ export default function PublicMenuPage() {
         </div>
       </header>
 
-      {/* Menu */}
       <section className="relative max-w-6xl mx-auto px-6 py-12 sm:py-16">
 
-        {/* Menu heading */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
 
           <div>
@@ -182,7 +177,6 @@ export default function PublicMenuPage() {
             <div className="w-32 h-1 bg-yellow-400 mt-4" />
           </div>
 
-          {/* Search */}
           <div className="w-full sm:max-w-xs">
             <input
               type="text"
@@ -194,7 +188,6 @@ export default function PublicMenuPage() {
           </div>
         </div>
 
-        {/* Categories */}
         {menu.categories.length === 0 ? (
           <div className="text-center py-20 border border-white/10 rounded-xl">
             <p className="text-5xl mb-5">🍜</p>
@@ -217,7 +210,6 @@ export default function PublicMenuPage() {
                   className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12"
                 >
 
-                  {/* Category visual */}
                   <div className="md:col-span-4 flex items-center">
                     <div className="relative w-full min-h-44 md:min-h-64 bg-[#222] border border-white/10 rounded-xl overflow-hidden flex items-center justify-center">
 
@@ -238,10 +230,8 @@ export default function PublicMenuPage() {
                     </div>
                   </div>
 
-                  {/* Category dishes */}
                   <div className="md:col-span-8">
 
-                    {/* White category heading */}
                     <div className="inline-block bg-yellow-400 px-6 py-3 mb-7">
                       <h3 className="text-black text-2xl sm:text-3xl font-black uppercase">
                         {category.name}
@@ -285,7 +275,6 @@ export default function PublicMenuPage() {
               );
             })}
 
-            {/* No search results */}
             {search &&
               !filteredCategories?.some((category) => category.items.length > 0) && (
                 <div className="text-center py-16">
@@ -308,7 +297,6 @@ export default function PublicMenuPage() {
         )}
       </section>
 
-      {/* Footer */}
       <footer className="relative bg-[#101010] border-t border-yellow-400/30 mt-10">
 
         <div className="max-w-6xl mx-auto px-6 py-12 text-center">
